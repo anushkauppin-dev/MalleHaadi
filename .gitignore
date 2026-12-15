@@ -1,0 +1,13 @@
+geodata/
+tools/
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+backend/uploads/*
+backend/cache/
+frontend/dist/
+.env
+*.tsbuildinfo
+e2e/screenshots/
+*.log
