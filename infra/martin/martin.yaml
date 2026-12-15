@@ -1,0 +1,21 @@
+# Static PMTiles (basemap, terrain) + dynamic PostGIS vector tiles, one tile server.
+listen_addresses: "0.0.0.0:3000"
+cache: { size_mb: 256 }
+pmtiles:
+  paths: [/tiles]
+postgres:
+  connection_string: ${DATABASE_URL}
+  auto_publish: false
+  functions:
+    mvt_roads:
+      schema: public
+      function: mvt_roads
+      minzoom: 11
+      maxzoom: 15
+      bounds: [77.3, 12.7, 77.9, 13.3]
+    mvt_water:
+      schema: public
+      function: mvt_water
+      minzoom: 9
+      maxzoom: 15
+      bounds: [77.3, 12.7, 77.9, 13.3]

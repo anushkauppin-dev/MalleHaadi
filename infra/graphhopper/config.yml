@@ -1,0 +1,37 @@
+# GraphHopper 11.1 for MalleHaadi. Delete geodata/graphhopper/graph-cache after changing encoded values, profiles or the PBF.
+graphhopper:
+  datareader.file: /data/bengaluru.osm.pbf
+  graph.location: /gh/graph-cache
+  custom_models.directory: /config/custom_models
+  profiles:
+    - name: foot
+      custom_model_files: [foot.json]
+    - name: car
+      turn_costs:
+        vehicle_types: [motorcar, motor_vehicle]
+      custom_model_files: [car.json]
+  # No CH: scenario routing needs per-request custom models. LM keeps flexible routing fast and, unlike CH,
+  # stays correct for custom models that only make edges more expensive (which is all MalleHaadi ever does).
+  profiles_ch: []
+  profiles_lm:
+    - profile: foot
+    - profile: car
+  # osm_way_id is the identity link between GraphHopper edges and PostGIS road_segments.
+  graph.encoded_values: car_access, car_average_speed, country, foot_access, foot_average_speed, foot_priority, foot_road_access, hike_rating, mtb_rating, road_access, road_class, road_environment, osm_way_id
+  prepare.min_network_size: 200
+  prepare.subnetworks.threads: 1
+  routing.snap_preventions_default: tunnel, bridge, ferry
+  routing.non_ch.max_waypoint_distance: 100000
+  # 0 = keep every OSM point, so path geometry can be matched exactly to PostGIS segments
+  import.osm.max_way_point_distance: 0
+  import.osm.ignored_highways: construction
+  graph.dataaccess.default_type: RAM_STORE
+server:
+  application_connectors:
+    - { type: http, port: 8989, bind_host: 0.0.0.0, max_request_header_size: 50k }
+  request_log: { appenders: [] }
+  admin_connectors:
+    - { type: http, port: 8990, bind_host: localhost }
+logging:
+  appenders:
+    - { type: console, time_zone: UTC }

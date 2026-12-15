@@ -1,0 +1,46 @@
+# MalleHaadi geospatial services. All ports bind to localhost only.
+# docker compose -f infra/docker-compose.yml up -d
+name: rainroute
+services:
+  postgis:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: rainroute
+      POSTGRES_USER: rainroute
+      POSTGRES_PASSWORD: ${RAINROUTE_DB_PASSWORD:-rainroute-dev}
+    shm_size: 512mb        # Docker's 64 MB default breaks parallel queries under load
+    command: postgres -c shared_buffers=512MB -c work_mem=32MB -c maintenance_work_mem=256MB -c random_page_cost=1.1
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rainroute -d rainroute"]
+      interval: 5s
+      retries: 20
+
+  martin:
+    image: ghcr.io/maplibre/martin:2.1.0
+    command: ["--config", "/config/martin.yaml"]
+    environment:
+      DATABASE_URL: postgresql://rainroute:${RAINROUTE_DB_PASSWORD:-rainroute-dev}@postgis:5432/rainroute
+    ports: ["127.0.0.1:3010:3000"]
+    volumes:
+      - ./martin/martin.yaml:/config/martin.yaml:ro,z
+      - ../geodata/tiles:/tiles:ro,z
+    depends_on:
+      postgis: { condition: service_healthy }
+    restart: unless-stopped
+
+  graphhopper:
+    image: eclipse-temurin:25-jre
+    working_dir: /gh
+    command: ["java", "-Xmx2g", "-Xms512m", "-jar", "/gh/graphhopper-web-11.1.jar", "server", "/config/config.yml"]
+    ports: ["127.0.0.1:8989:8989"]
+    volumes:
+      - ../geodata/graphhopper:/gh:z
+      - ../geodata/raw/bengaluru.osm.pbf:/data/bengaluru.osm.pbf:ro,z
+      - ./graphhopper:/config:ro,z
+    restart: unless-stopped
+
+volumes:
+  pgdata:
