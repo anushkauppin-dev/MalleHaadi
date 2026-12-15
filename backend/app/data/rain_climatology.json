@@ -1,0 +1,337 @@
+{
+ "source": "Open-Meteo Historical Weather API (ERA5 reanalysis, hourly precipitation)",
+ "license": "CC BY 4.0, https://open-meteo.com/en/license",
+ "period": [
+  "2020-01-01",
+  "2025-12-31"
+ ],
+ "wet_hour_threshold_mm": 0.1,
+ "note": "p99_mm_h is the 99th percentile of wet hours (>= 0.1 mm) over the period. ERA5 smooths cloudbursts, so real peaks are higher.",
+ "built_at": "2026-12-15T07:49:15Z",
+ "cells": {
+  "0-0": {
+   "lat": 12.75,
+   "lng": 77.35,
+   "hours": 52608,
+   "wet_hours": 9950,
+   "p90_mm_h": 1.8,
+   "p99_mm_h": 6.4,
+   "max_mm_h": 18.3
+  },
+  "1-0": {
+   "lat": 12.75,
+   "lng": 77.45,
+   "hours": 52608,
+   "wet_hours": 10051,
+   "p90_mm_h": 1.7,
+   "p99_mm_h": 6.8,
+   "max_mm_h": 17.2
+  },
+  "2-0": {
+   "lat": 12.75,
+   "lng": 77.55,
+   "hours": 52608,
+   "wet_hours": 11223,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.7,
+   "max_mm_h": 16.6
+  },
+  "3-0": {
+   "lat": 12.75,
+   "lng": 77.65,
+   "hours": 52608,
+   "wet_hours": 10744,
+   "p90_mm_h": 1.4,
+   "p99_mm_h": 5.4,
+   "max_mm_h": 17.3
+  },
+  "4-0": {
+   "lat": 12.75,
+   "lng": 77.75,
+   "hours": 52608,
+   "wet_hours": 10027,
+   "p90_mm_h": 1.4,
+   "p99_mm_h": 5.5,
+   "max_mm_h": 14.3
+  },
+  "5-0": {
+   "lat": 12.75,
+   "lng": 77.85,
+   "hours": 52608,
+   "wet_hours": 9695,
+   "p90_mm_h": 1.4,
+   "p99_mm_h": 5.6,
+   "max_mm_h": 16.9
+  },
+  "0-1": {
+   "lat": 12.85,
+   "lng": 77.35,
+   "hours": 52608,
+   "wet_hours": 10206,
+   "p90_mm_h": 1.7,
+   "p99_mm_h": 6.4,
+   "max_mm_h": 25.9
+  },
+  "1-1": {
+   "lat": 12.85,
+   "lng": 77.45,
+   "hours": 52608,
+   "wet_hours": 10277,
+   "p90_mm_h": 1.7,
+   "p99_mm_h": 7.0,
+   "max_mm_h": 22.4
+  },
+  "2-1": {
+   "lat": 12.85,
+   "lng": 77.55,
+   "hours": 52608,
+   "wet_hours": 11454,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.1,
+   "max_mm_h": 19.0
+  },
+  "3-1": {
+   "lat": 12.85,
+   "lng": 77.65,
+   "hours": 52608,
+   "wet_hours": 10478,
+   "p90_mm_h": 1.4,
+   "p99_mm_h": 5.4,
+   "max_mm_h": 19.2
+  },
+  "4-1": {
+   "lat": 12.85,
+   "lng": 77.75,
+   "hours": 52608,
+   "wet_hours": 9694,
+   "p90_mm_h": 1.4,
+   "p99_mm_h": 5.7,
+   "max_mm_h": 18.5
+  },
+  "5-1": {
+   "lat": 12.85,
+   "lng": 77.85,
+   "hours": 52608,
+   "wet_hours": 9347,
+   "p90_mm_h": 1.5,
+   "p99_mm_h": 5.7,
+   "max_mm_h": 19.0
+  },
+  "0-2": {
+   "lat": 12.95,
+   "lng": 77.35,
+   "hours": 52608,
+   "wet_hours": 10013,
+   "p90_mm_h": 1.7,
+   "p99_mm_h": 6.0,
+   "max_mm_h": 27.9
+  },
+  "1-2": {
+   "lat": 12.95,
+   "lng": 77.45,
+   "hours": 52608,
+   "wet_hours": 10682,
+   "p90_mm_h": 1.7,
+   "p99_mm_h": 6.5,
+   "max_mm_h": 22.3
+  },
+  "2-2": {
+   "lat": 12.95,
+   "lng": 77.55,
+   "hours": 52608,
+   "wet_hours": 10703,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.2,
+   "max_mm_h": 22.9
+  },
+  "3-2": {
+   "lat": 12.95,
+   "lng": 77.65,
+   "hours": 52608,
+   "wet_hours": 10125,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 5.9,
+   "max_mm_h": 34.8
+  },
+  "4-2": {
+   "lat": 12.95,
+   "lng": 77.75,
+   "hours": 52608,
+   "wet_hours": 9729,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 5.8,
+   "max_mm_h": 24.9
+  },
+  "5-2": {
+   "lat": 12.95,
+   "lng": 77.85,
+   "hours": 52608,
+   "wet_hours": 9606,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 5.8,
+   "max_mm_h": 16.2
+  },
+  "0-3": {
+   "lat": 13.05,
+   "lng": 77.35,
+   "hours": 52608,
+   "wet_hours": 9969,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 5.8,
+   "max_mm_h": 18.3
+  },
+  "1-3": {
+   "lat": 13.05,
+   "lng": 77.45,
+   "hours": 52608,
+   "wet_hours": 10306,
+   "p90_mm_h": 1.7,
+   "p99_mm_h": 6.1,
+   "max_mm_h": 21.5
+  },
+  "2-3": {
+   "lat": 13.05,
+   "lng": 77.55,
+   "hours": 52608,
+   "wet_hours": 10395,
+   "p90_mm_h": 1.7,
+   "p99_mm_h": 6.0,
+   "max_mm_h": 25.0
+  },
+  "3-3": {
+   "lat": 13.05,
+   "lng": 77.65,
+   "hours": 52608,
+   "wet_hours": 10076,
+   "p90_mm_h": 1.5,
+   "p99_mm_h": 5.9,
+   "max_mm_h": 32.8
+  },
+  "4-3": {
+   "lat": 13.05,
+   "lng": 77.75,
+   "hours": 52608,
+   "wet_hours": 9736,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 5.7,
+   "max_mm_h": 31.2
+  },
+  "5-3": {
+   "lat": 13.05,
+   "lng": 77.85,
+   "hours": 52608,
+   "wet_hours": 9523,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 5.8,
+   "max_mm_h": 16.3
+  },
+  "0-4": {
+   "lat": 13.15,
+   "lng": 77.35,
+   "hours": 52608,
+   "wet_hours": 10272,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.2,
+   "max_mm_h": 20.4
+  },
+  "1-4": {
+   "lat": 13.15,
+   "lng": 77.45,
+   "hours": 52608,
+   "wet_hours": 10071,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.2,
+   "max_mm_h": 20.3
+  },
+  "2-4": {
+   "lat": 13.15,
+   "lng": 77.55,
+   "hours": 52608,
+   "wet_hours": 9891,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.2,
+   "max_mm_h": 19.0
+  },
+  "3-4": {
+   "lat": 13.15,
+   "lng": 77.65,
+   "hours": 52608,
+   "wet_hours": 9952,
+   "p90_mm_h": 1.5,
+   "p99_mm_h": 5.9,
+   "max_mm_h": 17.5
+  },
+  "4-4": {
+   "lat": 13.15,
+   "lng": 77.75,
+   "hours": 52608,
+   "wet_hours": 9310,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 5.9,
+   "max_mm_h": 16.8
+  },
+  "5-4": {
+   "lat": 13.15,
+   "lng": 77.85,
+   "hours": 52608,
+   "wet_hours": 9119,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 5.9,
+   "max_mm_h": 14.9
+  },
+  "0-5": {
+   "lat": 13.25,
+   "lng": 77.35,
+   "hours": 52608,
+   "wet_hours": 10296,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.5,
+   "max_mm_h": 20.0
+  },
+  "1-5": {
+   "lat": 13.25,
+   "lng": 77.45,
+   "hours": 52608,
+   "wet_hours": 10132,
+   "p90_mm_h": 1.7,
+   "p99_mm_h": 6.4,
+   "max_mm_h": 16.4
+  },
+  "2-5": {
+   "lat": 13.25,
+   "lng": 77.55,
+   "hours": 52608,
+   "wet_hours": 9957,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.4,
+   "max_mm_h": 19.8
+  },
+  "3-5": {
+   "lat": 13.25,
+   "lng": 77.65,
+   "hours": 52608,
+   "wet_hours": 9603,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.1,
+   "max_mm_h": 24.9
+  },
+  "4-5": {
+   "lat": 13.25,
+   "lng": 77.75,
+   "hours": 52608,
+   "wet_hours": 9367,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.1,
+   "max_mm_h": 18.8
+  },
+  "5-5": {
+   "lat": 13.25,
+   "lng": 77.85,
+   "hours": 52608,
+   "wet_hours": 9241,
+   "p90_mm_h": 1.6,
+   "p99_mm_h": 6.0,
+   "max_mm_h": 15.8
+  }
+ }
+}
