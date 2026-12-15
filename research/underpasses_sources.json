@@ -1,0 +1,154 @@
+[
+ {
+  "id": "kr-circle-underpass",
+  "name": "KR Circle underpass",
+  "type": "road_underpass",
+  "area": "KR Circle, Central Bengaluru",
+  "latitude": 12.9737755,
+  "longitude": 77.5867274,
+  "coordinate_quality": "approximate_landmark",
+  "historical": {
+   "period": "21-27 May 2023",
+   "hazard_type": "underpass_flooding",
+   "description": "A young IT engineer died after her car entered the flooded underpass. BBMP's report blamed wind, leaves blocking drain gratings, and heavy rain, and proposed entry/exit drains, humps, cameras, height gauges and boom barriers.",
+   "source_name": "Citizen Matters; The Quint",
+   "source_url": "https://citizenmatters.in/bengaluru-buzz-leaves-wind-caused-underpass-floods-reduce-recycle-reuse-centres-118354",
+   "source_year": 2023,
+   "confidence_note": "Both articles opened (27 and 26 May 2023). Victim's age differs by source. Point is the KR Circle junction. Pedestrian use of this underpass is not documented in the source."
+  },
+  "alternative_crossing": null
+ },
+ {
+  "id": "okalipuram-underpass",
+  "name": "Okalipuram underpass",
+  "type": "road_underpass",
+  "area": "Okalipuram, near Majestic",
+  "latitude": 12.981952,
+  "longitude": 77.5660153,
+  "coordinate_quality": "approximate_landmark",
+  "historical": {
+   "period": "2018; May 2023",
+   "hazard_type": "underpass_flooding",
+   "description": "A 2018 account (quoting a lake activist) says water stagnates up to about 6 ft; a 2023 account says drains on one side are clogged with debris and water can reach waist level in monsoon.",
+   "source_name": "The News Minute",
+   "source_url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-s-magic-boxes-are-far-being-magical-177847",
+   "source_year": 2023,
+   "confidence_note": "Both TNM articles opened (2018: https://www.thenewsminute.com/article/dreaded-underpasses-bluru-will-bbmp-find-solutions-check-waterlogging-82793). The 6 ft figure is a claim, not a measurement. Point is Okalipuram Junction. Pedestrian use of this underpass is not documented in the source."
+  },
+  "alternative_crossing": null
+ },
+ {
+  "id": "tagore-circle-underpass",
+  "name": "Tagore Circle underpass",
+  "type": "road_underpass",
+  "area": "Tagore Circle, Basavanagudi",
+  "latitude": 12.9442301,
+  "longitude": 77.5732772,
+  "coordinate_quality": "approximate_landmark",
+  "historical": {
+   "period": "Oct 2020",
+   "hazard_type": "underpass_flooding",
+   "description": "The article says heavy rain in October 2020 flooded this underpass to nearly half the height of a car, and describes clogged drains.",
+   "source_name": "The News Minute",
+   "source_url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-s-magic-boxes-are-far-being-magical-177847",
+   "source_year": 2023,
+   "confidence_note": "Opened. The 2020 flood is reported in a 2023 article (secondhand). Point is the Tagore Circle junction, not the underpass mouth. Pedestrian use of this underpass is not documented in the source."
+  },
+  "alternative_crossing": null
+ },
+ {
+  "id": "anand-rao-circle-underpass",
+  "name": "Anand Rao Circle underpass (Subedar Chatram Road)",
+  "type": "road_underpass",
+  "area": "Anand Rao Circle, Sheshadri Road",
+  "latitude": 12.9807136,
+  "longitude": 77.5747416,
+  "coordinate_quality": "approximate_landmark",
+  "historical": {
+   "period": "2018 article",
+   "hazard_type": "underpass_flooding",
+   "description": "Described as one of the oldest underpasses; water rises enough to submerge cars during rain.",
+   "source_name": "The News Minute",
+   "source_url": "https://www.thenewsminute.com/article/dreaded-underpasses-bluru-will-bbmp-find-solutions-check-waterlogging-82793",
+   "source_year": 2018,
+   "confidence_note": "Opened (10 Jun 2018). No event dates or measured depth; status after later repairs unknown. Pedestrian use of this underpass is not documented in the source."
+  },
+  "alternative_crossing": null
+ },
+ {
+  "id": "sahakar-nagar-railway-underpass",
+  "name": "Sahakar Nagar railway underpass",
+  "type": "railway_underpass",
+  "area": "Sahakar Nagar / Thindlu",
+  "latitude": 13.069641,
+  "longitude": 77.5857251,
+  "coordinate_quality": "approximate_landmark",
+  "historical": {
+   "period": "Oct 2024",
+   "hazard_type": "underpass_flooding",
+   "description": "A railway underpass near Mall of Asia was reported flooded with several cars submerged after the 21 Oct 2024 rain.",
+   "source_name": "Oneindia",
+   "source_url": "https://www.oneindia.com/bengaluru/bengaluru-floods-yelahanka-hit-hard-homes-submerged-in-kodigehalli-waterlogging-strands-residents-3966671.html",
+   "source_year": 2024,
+   "confidence_note": "Opened. Geocoder point may not be the exact underpass. Pedestrian use of this underpass is not documented in the source."
+  },
+  "alternative_crossing": null
+ },
+ {
+  "id": "kodigehalli-railway-underpass",
+  "name": "Kodigehalli railway underpass",
+  "type": "railway_underpass",
+  "area": "Kodigehalli, Hebbal-Jalahalli link",
+  "latitude": 13.0569897,
+  "longitude": 77.5936645,
+  "coordinate_quality": "approximate_area_centre",
+  "historical": {
+   "period": "May 2019",
+   "hazard_type": "underpass_flooding",
+   "description": "The underpass opened in April 2019 without a storm drain and flooded in a heavy downpour; crews needed hours of pumping.",
+   "source_name": "The News Minute",
+   "source_url": "https://www.thenewsminute.com/karnataka/how-waterlogging-bengaluru-s-new-kodigehalli-underpass-affecting-commuters-101470",
+   "source_year": 2019,
+   "confidence_note": "Opened (9 May 2019). Point is a nearby junction (Kodigehalli Gate). May not reflect later drainage fixes. Pedestrian use of this underpass is not documented in the source."
+  },
+  "alternative_crossing": null
+ },
+ {
+  "id": "panathur-railway-underbridge",
+  "name": "Panathur railway underbridge",
+  "type": "railway_underpass",
+  "area": "Panathur / Balagere",
+  "latitude": 12.9351457,
+  "longitude": 77.7047541,
+  "coordinate_quality": "approximate_area_centre",
+  "historical": {
+   "period": "Jun 2023; Sep 2026",
+   "hazard_type": "underpass_flooding",
+   "description": "Reported waterlogged in both directions after the 12 June 2023 rain; a 24 Sep 2026 Oneindia piece reports it flooded and closed both ways after overnight rain.",
+   "source_name": "The News Minute; Oneindia",
+   "source_url": "https://www.thenewsminute.com/karnataka/bengaluru-experiences-waterlogging-again-after-several-hours-rain-178434",
+   "source_year": 2023,
+   "confidence_note": "Both opened. 2026 article: https://www.oneindia.com/bengaluru/panathur-underpass-floods-again-as-bengaluru-rains-expose-drainage-gaps-8210419.html. Point is the Panathur area, not the underbridge. Pedestrian use of this underpass is not documented in the source."
+  },
+  "alternative_crossing": null
+ },
+ {
+  "id": "lingarajapuram-underpass",
+  "name": "Lingarajapuram underpass",
+  "type": "road_underpass",
+  "area": "Lingarajapuram",
+  "latitude": 13.00958,
+  "longitude": 77.63738,
+  "coordinate_quality": "approximate_area_centre",
+  "historical": {
+   "period": "May 2023 article (recurring, undated)",
+   "hazard_type": "underpass_flooding",
+   "description": "A narrow, steep single-lane underpass with a low roof and little lighting; water stagnation has damaged the road and sewage dripping from above mixes with rainwater.",
+   "source_name": "The News Minute",
+   "source_url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-s-magic-boxes-are-far-being-magical-177847",
+   "source_year": 2023,
+   "confidence_note": "Opened. No specific flood date or depth. Point is the Lingarajapuram area centre from the Open-Meteo geocoder, NOT the underpass. Pedestrian use of this underpass is not documented in the source."
+  },
+  "alternative_crossing": null
+ }
+]
