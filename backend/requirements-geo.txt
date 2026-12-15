@@ -1,0 +1,6 @@
+# Offline import pipeline only (backend/geo), not needed to serve the API
+-r requirements.txt
+osmium==4.4.0
+numpy==2.5.5
+pillow==13.0.0
+pmtiles

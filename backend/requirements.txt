@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+httpx
+python-multipart
+python-dotenv
+anthropic
+websockets
+pytest
+psycopg[binary]==3.3.10
+psycopg_pool==3.3.4
+shapely==2.2.0
