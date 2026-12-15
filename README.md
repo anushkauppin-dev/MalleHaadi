@@ -1,43 +1,155 @@
+<div align="center">
+
 # MalleHaadi
 
-**Weather-aware, community-powered pedestrian navigation for Bengaluru.**
-Built by **Team Orbito Core**.
+**Weather-aware, community-powered pedestrian navigation for Bengaluru**
 
-Traditional maps tell you where to go, but not what you might meet on the way: a flooded road, a waterlogged underpass, a stretch that goes under water every monsoon. MalleHaadi combines walking routes with rain forecasts, flood history, underpass vulnerability and reports from people on the street, so a pedestrian can choose a route knowing what lies ahead.
+*Helping pedestrians understand what lies ahead.*
+
+Built by **Team Orbito Core**
+
+![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-blue?logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![PostGIS](https://img.shields.io/badge/PostGIS-336791?logo=postgresql&logoColor=white)
+![MapLibre](https://img.shields.io/badge/MapLibre-GL-396CB2)
+![GraphHopper](https://img.shields.io/badge/GraphHopper-routing-2d7d46)
 
 ![Explore in 3D: KR Circle underpass on a real OpenStreetMap 3D view](docs/images/explore-3d.jpg)
 
-## Highlights
+</div>
 
-- **Pedestrian-first routing.** Walking routes from GraphHopper on OpenStreetMap, compared side by side with a recommended route and the reason for it.
-- **Weather Intelligence.** Live and forecast rain from Open-Meteo, used to estimate each route's exposure.
-- **Flood Intelligence.** Cited historical flood records and real ERA5 rain history mark the areas that have flooded before.
-- **Underpass Intelligence.** Mapped underpasses and low points, flagged as places to check. History is not proof of flooding; the absence of a report is not proof of safety.
-- **Community reports.** A five-step flow (what happened, where with a draggable pin, photo, details, review) for waterlogging, obstructions and similar hazards.
-- **AI-assisted report assessment.** Each report is checked against its photo, the weather at that place and time, and similar nearby reports. It is clearly labelled assistance, never verification of a photo, time or location.
-- **What-if simulator.** Simulate heavy rain or a closed underpass and watch the recommended route change.
-- **Live navigation.** Turn-by-turn guidance with voice prompts and a simulated GPS for demos.
-- **Explore in 3D.** Tilt, orbit and present a place with real OSM buildings and terrain.
-- **Honest about evidence.** No reports means ground conditions are *unknown*, not clear. Missing weather stays missing and is listed as such.
+Traditional maps tell you where to go, but not what you might meet on the way: a flooded road, a waterlogged underpass, a stretch that goes under every monsoon. MalleHaadi combines walking routes with rain forecasts, flood history, underpass vulnerability and reports from people on the street, so a pedestrian can choose a route knowing what lies ahead.
 
-![Route assessment with the recommended walking route and its evidence](docs/images/route-assessment.jpg)
+## Table of contents
 
-## Architecture
+1. [Features](#features)
+2. [Screenshots](#screenshots)
+3. [System architecture](#system-architecture)
+4. [Tech stack](#tech-stack)
+5. [Quick start](#quick-start)
+6. [Configuration](#configuration)
+7. [How it works](#how-it-works)
+8. [API overview](#api-overview)
+9. [Explore in 3D](#explore-in-3d)
+10. [Testing](#testing)
+11. [Demo walkthrough](#demo-walkthrough)
+12. [Project structure](#project-structure)
+13. [Data sources and limits](#data-sources-and-limits)
+14. [Team](#team)
 
+## Features
+
+| | |
+|---|---|
+| **Pedestrian-first routing** | Walking routes from GraphHopper on OpenStreetMap, compared side by side with a recommended route and the reason for it. |
+| **Weather Intelligence** | Live and forecast rain from Open-Meteo, used to estimate each route's exposure. |
+| **Flood Intelligence** | Cited historical flood records and real ERA5 rain history mark areas that have flooded before. |
+| **Underpass Intelligence** | Mapped underpasses and low points, flagged as places to check. History is not proof of flooding; no report is not proof of safety. |
+| **Community reports** | Five steps: what happened, where (draggable pin), photo, details, review. Waterlogging, obstructions, damaged pavement, unsafe crossings and more. |
+| **AI-assisted assessment** | Each report is compared with its photo, the weather at that place and time, and similar nearby reports. Clearly labelled assistance, never verification. |
+| **What-if simulator** | Simulate heavy rain or a closed underpass and watch the recommended route change. |
+| **Live navigation** | Turn-by-turn guidance with voice prompts and a simulated GPS for demos. |
+| **Explore in 3D** | Tilt, orbit and present a place with real OSM buildings and terrain. |
+| **Honest about evidence** | No reports means conditions are *unknown*, not clear. Missing data is listed as missing. |
+
+## Screenshots
+
+All screenshots are captures of the running app.
+
+| Weather Intelligence | Flood Intelligence |
+|---|---|
+| ![Weather forecast panel](docs/images/weather-intelligence.jpg) | ![Flood history records](docs/images/flood-intelligence.jpg) |
+| **Underpass Intelligence** | **Route assessment** |
+| ![Underpass detail with flood history](docs/images/underpass-intelligence.jpg) | ![Recommended route with evidence](docs/images/route-assessment.jpg) |
+| **Community reports** | **Report a hazard** |
+| ![Community reports list](docs/images/community-reports.jpg) | ![Report flow, step 1: what happened](docs/images/report-flow.jpg) |
+| **Live navigation** | **What-if simulator** |
+| ![Navigation with simulated GPS](docs/images/live-navigation.jpg) | ![Heavy-rain simulation changes the route](docs/images/what-if-simulator.jpg) |
+| **3D campus view** | **Landing page** |
+| ![BMSIT in 3D](docs/images/campus-3d.jpg) | ![Landing page with a real map](docs/images/landing-page.jpg) |
+
+## System architecture
+
+### Overview
+
+```mermaid
+flowchart LR
+    U([Pedestrian / Reviewer]) --> FE
+
+    subgraph Client["Frontend: React + TypeScript + Vite"]
+        FE[Workspace<br/>Explore, Weather, Flood,<br/>Underpasses, Reports, Navigation,<br/>What-if Simulator]
+        M3D[Explore in 3D]
+        LP[Landing page]
+        FE --- M3D
+    end
+
+    FE -- "REST /api/v1" --> API
+    FE -- WebSocket --> WS
+    FE -- "vector tiles" --> MT
+
+    subgraph Backend["Backend: FastAPI"]
+        API[API routes]
+        WS[WebSocket<br/>live updates]
+        SV[Services<br/>routing, simulation, weather,<br/>historical, underpasses,<br/>reports, verification, vision]
+        API --> SV
+        WS --> SV
+    end
+
+    SV --> GH[(GraphHopper<br/>walk / drive routing)]
+    SV --> DB[(PostgreSQL + PostGIS<br/>roads, underpasses,<br/>flood history, reports)]
+    SV --> OM[Open-Meteo<br/>forecast + ERA5 history]
+    SV -. "optional" .-> AI[Vision model<br/>photo analysis]
+    MT[Martin<br/>tile server] --> DB
 ```
-React + TypeScript + Vite (MapLibre, Tailwind)
-        |  REST + WebSocket
-FastAPI backend ---- Open-Meteo (weather, ERA5 history)
-        |
-PostGIS  ---  Martin (vector tiles)  ---  GraphHopper (walking / driving routes)
+
+### Report lifecycle
+
+```mermaid
+sequenceDiagram
+    actor C as Citizen
+    participant F as Frontend
+    participant A as API
+    participant V as Assessment pipeline
+    participant W as Open-Meteo
+    participant R as Routing
+
+    C->>F: Pick hazard, pin, photo, details
+    F->>A: POST /reports
+    A-->>F: Report (assessment_state: pending)
+    A->>V: Assess in background
+    V->>V: Visual check (photo)
+    V->>W: Rain 6 h before and 2 h after
+    V->>V: Similar reports within 300 m / 2 h, distinct contributors
+    V-->>A: AI_SUPPORTED / COMMUNITY_CORROBORATED / INCONCLUSIVE / CONTRADICTED / NEEDS_REVIEW
+    A->>R: Re-evaluate nearby journeys
+    A-->>F: report.assessed over WebSocket
 ```
+
+### Route decision
+
+```mermaid
+flowchart TD
+    A[Candidate walking routes<br/>from GraphHopper] --> B[Annotate segments<br/>weather, flood history,<br/>underpasses, community reports]
+    B --> C{Credible critical<br/>obstruction?}
+    C -- yes --> X[BLOCKED: not eligible]
+    C -- no --> D{Unconfirmed<br/>hazard report?}
+    D -- yes --> Y[UNCERTAIN: not eligible]
+    D -- no --> E[Eligible]
+    E --> F[CLEAR ranks above UNKNOWN]
+    F --> G["Lowest duration + 0.1 x distance + risk penalty wins"]
+    G --> H[Recommended route<br/>with reasons, limits and missing evidence]
+```
+
+## Tech stack
 
 | Layer | Technology |
 |---|---|
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS, MapLibre GL, GSAP, Framer Motion |
 | Backend | Python, FastAPI, Pydantic, WebSockets |
-| Data and routing | PostgreSQL + PostGIS, Martin, GraphHopper, Protomaps / OpenStreetMap, Mapterhorn terrain |
+| Data and routing | PostgreSQL + PostGIS, Martin (vector tiles), GraphHopper, Protomaps / OpenStreetMap, Mapterhorn terrain |
 | Weather | Open-Meteo forecast and ERA5 climatology |
+| Infra and testing | Docker Compose, pytest, Playwright |
 
 The folder, database and container names still say `rainroute`. They are internal identifiers kept so existing data and services keep working.
 
@@ -56,7 +168,7 @@ scripts/setup_geo.sh
 # 3. Frontend
 cp frontend/.env.example frontend/.env && (cd frontend && npm install)
 
-# 4. Run everything
+# 4. Run
 docker compose -f infra/docker-compose.yml up -d
 cd backend && .venv/bin/uvicorn app.main:app --port 8010
 cd frontend && npm run dev -- --port 5173
@@ -84,17 +196,33 @@ Copy `.env.example` and adjust. Never commit real keys.
 | `VITE_API_URL` | API address used by the frontend. |
 | `DEMO_MODE=1` | Enables demo reports and `POST /api/v1/demo/reset`. Off by default. |
 | `PERSIST_REPORTS` | Keep reports in the database. |
-| `VERIFY_*`, `RANK_PENALTY_*` | Report-assessment thresholds and ranking penalties (defaults in `backend/app/config.py`). |
+| `VERIFY_*`, `RANK_PENALTY_*` | Assessment thresholds and ranking penalties (defaults in `backend/app/config.py`). |
 
 **Real data only by default.** The API starts with no reports; every report must come from a person. Weather is live from Open-Meteo, flood records are cited news and civic sources, and rain history is real ERA5 data.
 
-## How routing and verification work
+## How it works
 
-**Routes without reports.** `POST /api/v1/routes/evaluate` treats "no recent community reports" as UNKNOWN, not blocked and not clear. A route is eligible unless it is BLOCKED (a credible critical obstruction) or UNCERTAIN (an unconfirmed hazard report). CLEAR routes outrank UNKNOWN ones; otherwise the lowest `duration + 0.1 x distance + risk_penalty_s` wins. Responses include `eligible`, `limited_evidence`, `missing_evidence`, `warnings` and `recommendation_basis`.
+**Routes without reports.** `POST /api/v1/routes/evaluate` treats "no recent community reports" as UNKNOWN, not blocked and not clear. A route is eligible unless it is BLOCKED (a credible critical obstruction) or UNCERTAIN (an unconfirmed hazard report). Responses include `eligible`, `limited_evidence`, `missing_evidence`, `warnings` and `recommendation_basis`.
 
 **Rain basis.** `POST /api/v1/nav/route` takes `rain_basis`: `auto` (forecast, plus a heavy-rain outlook from history when no rain is forecast), `historical`, or `forecast`. Refresh history with `cd backend && .venv/bin/python -m geo.fetch_climatology`.
 
-**Report assessment.** After `POST /reports`, a background pipeline adds `visual_assessment`, `weather_assessment` and `community_assessment` (similar reports within 300 m and 2 h from distinct contributors). The result (`AI_SUPPORTED`, `COMMUNITY_CORROBORATED`, `INCONCLUSIVE`, `CONTRADICTED`, `NEEDS_REVIEW`) is separate from community votes. A corroborated critical report can make a segment BLOCKED; a contradicted one never can. Apply the migration with `cd backend && .venv/bin/python -m geo.db`.
+**Report assessment.** After `POST /reports`, a background pipeline adds `visual_assessment` (vision model, blind to the reported category), `weather_assessment` and `community_assessment`. The result is separate from community votes. A corroborated critical report can make a segment BLOCKED; a contradicted one never can. It never authenticates a photo, time or location. Apply the migration with `cd backend && .venv/bin/python -m geo.db`.
+
+Thresholds are environment variables with defaults in `backend/app/config.py`, for example `VERIFY_SIMILAR_RADIUS_M=300`, `VERIFY_SIMILAR_WINDOW_MIN=120`, `VERIFY_MIN_INDEPENDENT_OTHERS=1` and `VERIFY_REPORTS=1` (set 0 to switch the pipeline off).
+
+## API overview
+
+Interactive docs: `http://localhost:8010/docs`. Main groups under `/api/v1`:
+
+| Group | Purpose |
+|---|---|
+| `/nav/route`, `/routes/evaluate` | Route search and evidence-based evaluation |
+| `/reports` | Create, list and read community reports and their assessment; `/reports/{id}/verify` and `/dispute` for community votes |
+| `/geo/*` | Map search, snapping, segments, rainfall |
+| `/underpasses`, `/historical-locations`, `/weather` | Underpass, flood-history and weather layers |
+| `/simulate`, `/sim/run` | What-if scenarios |
+| WebSocket | Live report and journey updates |
+| `/demo/reset` | Demo data reset (only with `DEMO_MODE=1`) |
 
 ## Explore in 3D
 
@@ -102,11 +230,7 @@ Choose a place, landmark or underpass and select **Explore in 3D**. The camera f
 
 Buildings come from OpenStreetMap vector tiles; only buildings with a mapped height are drawn as volumes (roughly 2 in 100 across the city), so it is not a digital twin. Terrain uses Mapterhorn elevation tiles. The code is in `frontend/src/map3d/` and loads only when 3D is opened.
 
-## Landing page
-
-`/` is a marketing page built on one real MapLibre map of central Bengaluru, with sample route geometry from the routing engine. Rain, underpass and community markers are labelled "Sample". It makes no API calls. Code: `frontend/src/landing/` and `frontend/src/pages/LandingPage.tsx`.
-
-## Tests
+## Testing
 
 > **Never point the integration or browser tests at the API you use.** They call `/demo/reset`, which deletes stored reports and uploaded photos. Use a separate instance on port 8020, which is also their default.
 
@@ -131,11 +255,11 @@ Start the API with `DEMO_MODE=1`.
 2. **No incident, dry day:** the same link in Drive mode shows "If heavy rain comes", ranking the trip under the area's real heavy-rain hour.
 3. **Walk:** BMSIT to Hebbal or Yeshwanthpur recommends a route and explains why. Demo reports expire after 3 hours.
 
-## Project layout
+## Project structure
 
 ```
-backend/     FastAPI app, geo tooling, migrations, unit tests
-frontend/    React app (workspace, 3D explorer, landing page)
+backend/     FastAPI app (api, services, schemas, websocket), geo tooling, migrations, unit tests
+frontend/    React app: workspace, Explore in 3D (src/map3d), landing page (src/landing)
 infra/       Docker Compose, GraphHopper, Martin, osmium
 scripts/     setup_geo.sh
 tests/       API, routing and simulation tests
@@ -143,8 +267,9 @@ e2e/         Playwright browser journeys
 docs/        Images and project documents
 ```
 
-## Data and limits
+## Data sources and limits
 
+- **Data:** OpenStreetMap, Protomaps basemap, Mapterhorn terrain, Open-Meteo (forecast and ERA5), cited news and civic flood sources.
 - Weather is a model grid estimate, not a measurement at a specific street.
 - Flood records mark places that have flooded before; they do not predict flooding today.
 - Community reports are unverified unless corroborated. AI assessment is assistance, not proof.
