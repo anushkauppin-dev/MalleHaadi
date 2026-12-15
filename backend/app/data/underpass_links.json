@@ -1,0 +1,14 @@
+{
+ "reviewed_at": "2026-12-15",
+ "method": "Each documented underpass was compared with every OSM tunnel / below-grade road within 700 m (extract of 2026-12-09). exact = OSM name matches the registry name. inferred = the only plausible below-grade road of the named road or locality. unresolved = no defensible match, so the simulator refuses to close it.",
+ "links": {
+  "kr-circle-underpass": {"status": "exact", "way_ids": [52032737], "note": "OSM way named 'KR Circle Underpass', 221 m from the registry landmark point (which is the junction, not the underpass)."},
+  "tagore-circle-underpass": {"status": "exact", "way_ids": [328774396, 328774400], "note": "Two OSM carriageways named 'Tagore Circle Underpass', 51-60 m away."},
+  "sahakar-nagar-railway-underpass": {"status": "exact", "way_ids": [536545631], "note": "OSM way named 'Sahakar Nagar Railway Underpass' at the registry point. A second way with the same name lies 161 m away and is kept as a separate OSM-mapped underpass."},
+  "okalipuram-underpass": {"status": "inferred", "way_ids": [1162838932], "note": "Nearest named below-grade road at Okalipuram Junction is 'Vatal Nagaraj Road Underpass' (131 m). The source does not name the road."},
+  "panathur-railway-underbridge": {"status": "inferred", "way_ids": [137321743, 1221269788], "note": "Two tunnel ways on Panathur Main Road, about 300 m from an area-centre coordinate. Matches road name and structure, not a surveyed position."},
+  "anand-rao-circle-underpass": {"status": "unresolved", "way_ids": [], "note": "The source names Subedar Chatram Road; the nearest mapped tunnels are on Dhanvanthari Road (259 m), which is a different road."},
+  "kodigehalli-railway-underpass": {"status": "unresolved", "way_ids": [], "note": "Only unnamed below-grade service roads within 700 m of an area-centre coordinate."},
+  "lingarajapuram-underpass": {"status": "unresolved", "way_ids": [], "note": "No mapped below-grade through road within 500 m of an area-centre coordinate."}
+ }
+}
