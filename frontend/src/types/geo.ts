@@ -1,7 +1,7 @@
 import type { Feature, FeatureCollection, LineString, Point, Polygon } from 'geojson'
 import type { LatLng, UnderpassStatus } from './index'
 
-/** Types for API_CONTRACT_V5. Every geometry here is GeoJSON [lon, lat]; request points are {lat,lng}. null always means unknown. */
+/** Types for the geospatial API. Every geometry here is GeoJSON [lon, lat]; request points are {lat,lng}. null always means unknown. */
 export type DataKind = 'observed' | 'historical' | 'forecast' | 'simulated' | 'mapped'
 export type Profile = 'foot' | 'car'
 export type Objective = 'fastest' | 'balanced' | 'lower_risk'

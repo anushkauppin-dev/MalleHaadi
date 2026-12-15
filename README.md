@@ -4,7 +4,7 @@ Flood-aware routes for Bengaluru on a 3D map: live conditions, rain forecast, fl
 
 The folder, database and container names still say `rainroute`: they are internal identifiers, kept so existing data and services keep working.
 
-Docs in `../docs`: [architecture](../docs/ARCHITECTURE.md), [data model](../docs/GEOSPATIAL_DATA_MODEL.md), [map](../docs/MAP_EXPERIENCE.md), [open-source inventory](../docs/OSS_INVENTORY.md), [status and limits](../docs/IMPLEMENTATION_STATUS.md). API: `API_CONTRACT.md`, then V2 to V5 as changes on top; Swagger at http://localhost:8010/docs.
+Docs in `../docs`: [architecture](../docs/ARCHITECTURE.md), [data model](../docs/GEOSPATIAL_DATA_MODEL.md), [map](../docs/MAP_EXPERIENCE.md), [open-source inventory](../docs/OSS_INVENTORY.md), [status and limits](../docs/IMPLEMENTATION_STATUS.md). API: Swagger at http://localhost:8010/docs.
 
 ## Set up
 Needs Docker, Python 3.12+, Node 20+, about 4 GB of free memory, and an internet connection for the first build.
