@@ -36,7 +36,8 @@ Traditional maps tell you where to go, but not what you might meet on the way: a
 11. [Demo walkthrough](#demo-walkthrough)
 12. [Project structure](#project-structure)
 13. [Data sources and limits](#data-sources-and-limits)
-14. [Team](#team)
+14. [Contributing](#contributing)
+15. [Team](#team)
 
 ## Features
 
@@ -184,6 +185,8 @@ cd frontend && npm run dev -- --port 5173
 
 Camera and GPS on a phone need HTTPS or `localhost`.
 
+On Windows, see [Windows setup](CONTRIBUTING.md#windows-setup).
+
 ## Configuration
 
 Copy `.env.example` and adjust. Never commit real keys.
@@ -274,6 +277,10 @@ docs/        Images and project documents
 - Flood records mark places that have flooded before; they do not predict flooding today.
 - Community reports are unverified unless corroborated. AI assessment is assistance, not proof.
 - Building heights and 3D detail depend on what OpenStreetMap contributors have mapped.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, commit style, checks to run and Windows setup.
 
 ## Team
 
