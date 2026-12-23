@@ -79,11 +79,11 @@ npm install
 npm run dev -- --port 5173
 ```
 
-Start the API with `--reload` on Windows (see the known issue below):
+Start the API with a selector event loop on Windows (see [Database connection on Windows](#database-connection-on-windows)):
 
 ```powershell
 cd backend
-.\.venv\Scripts\python -m uvicorn app.main:app --port 8010 --reload
+.\.venv\Scripts\python -m uvicorn app.main:app --port 8010 --loop asyncio:SelectorEventLoop
 ```
 
 Environment variables are set differently in PowerShell. For example, the test API from the README is started like this:
@@ -91,7 +91,7 @@ Environment variables are set differently in PowerShell. For example, the test A
 ```powershell
 cd backend
 $env:DEMO_MODE = "1"; $env:PERSIST_REPORTS = "0"; $env:UPLOAD_DIR = "$env:TEMP\rr-uploads"
-.\.venv\Scripts\python -m uvicorn app.main:app --port 8020 --reload
+.\.venv\Scripts\python -m uvicorn app.main:app --port 8020 --loop asyncio:SelectorEventLoop
 ```
 
 Without the database the API still starts and serves `/docs`, but logs that PostGIS is unavailable, and features that need map data will not work.
@@ -100,12 +100,8 @@ Without the database the API still starts and serves `/docs`, but logs that Post
 
 `scripts/setup_geo.sh` builds the map data, database and routing graph. It is a bash script that downloads a Linux `pmtiles` binary and uses `.venv/bin` paths, so it does not run in PowerShell or Git Bash. To build the full geospatial stack on Windows, use [WSL2](https://learn.microsoft.com/windows/wsl/install) with Docker Desktop's WSL integration turned on, and follow the Quick start inside the WSL shell.
 
-### Known issue: database connection on native Windows
+### Database connection on Windows
 
-On Windows, uvicorn's default event loop is the `ProactorEventLoop`, which psycopg's async pool cannot use. Without `--reload` the API logs:
+psycopg's async pool cannot run on the `ProactorEventLoop`, which is uvicorn's default event loop on Windows. `--loop asyncio:SelectorEventLoop` tells uvicorn to use a loop psycopg supports.
 
-```
-Psycopg cannot use the 'ProactorEventLoop' to run in async mode.
-```
-
-and never connects to PostGIS, even when the database is running. With `--reload`, uvicorn runs the app in a subprocess on a `SelectorEventLoop`, and the error goes away. Running the API inside WSL2 also avoids the problem.
+If you start the API without it, the app still runs but switches PostGIS off, logs a warning that gives the command above, and answers requests that need the database with 503 straight away. Running the API inside WSL2 also avoids the problem.
